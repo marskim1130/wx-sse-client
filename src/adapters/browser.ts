@@ -6,7 +6,7 @@ export class BrowserAdapter implements SSEAdapter {
   private errorCallback: ((error: Error) => void) | null = null
   private closeCallback: (() => void) | null = null
 
-  connect(url: string, headers: Record<string, string>): void {
+  connect(url: string, _headers: Record<string, string>): void {
     this.disconnect()
 
     const eventSource = new EventSource(url, {
