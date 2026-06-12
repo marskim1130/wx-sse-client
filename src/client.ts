@@ -2,6 +2,7 @@ import { SSEClientOptions, SSEAdapter, SSEClient, EventHandler } from './types'
 import { SSEBuffer } from './core/buffer'
 import { parseSSEBlock } from './core/parser'
 import { EventEmitter } from './core/events'
+import { decodeChunk } from './core/decoder'
 
 export class SSEClientImpl implements SSEClient {
   private options: SSEClientOptions
@@ -23,7 +24,7 @@ export class SSEClientImpl implements SSEClient {
 
   private setupAdapter(): void {
     this.adapter.onChunk((data) => {
-      const text = typeof data === 'string' ? data : new TextDecoder().decode(data)
+      const text = decodeChunk(data)
       const blocks = this.buffer.append(text)
       blocks.forEach(block => {
         const parsed = parseSSEBlock(block)
